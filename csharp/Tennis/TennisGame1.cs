@@ -21,19 +21,15 @@ namespace Tennis
         public string GetScore()
         {
             var score = "";
+
             if (_player1Score == _player2Score)
-            {
-                score = SetScoreWhenDraw();
-            }
-            else if (_player1Score >= 4 || _player2Score >= 4)
-            {
-                score = SetScoreForScoreMoreThan3();
-            }
-            else
-            {
-                score = SesScoreForScoreEqual3OrLess(score);
-            }
-            return score;
+                return SetScoreWhenDraw();
+
+            if (_player1Score >= 4 || _player2Score >= 4)
+                return SetScoreForScoreMoreThan3();
+          
+            return SesScoreForScoreEqual3OrLess(score);
+            
         }
 
         private string SesScoreForScoreEqual3OrLess(string score)
