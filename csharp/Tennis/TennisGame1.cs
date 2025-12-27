@@ -2,25 +2,25 @@ namespace Tennis
 {
     public class TennisGame1(string player1Name, string player2Name) : ITennisGame
     {
-        private int m_score1;
-        private int m_score2;
+        private int _player1Score;
+        private int _player2Score;
 
         public void WonPoint(string playerName)
         {
             if (playerName == "player1")
-                m_score1 += 1;
+                _player1Score += 1;
             else
-                m_score2 += 1;
+                _player2Score += 1;
         }
 
         public string GetScore()
         {
             var score = "";
-            if (m_score1 == m_score2)
+            if (_player1Score == _player2Score)
             {
                 score = SetScoreWhenDraw();
             }
-            else if (m_score1 >= 4 || m_score2 >= 4)
+            else if (_player1Score >= 4 || _player2Score >= 4)
             {
                 score = SetScoreForScoreMoreThan3();
             }
@@ -29,8 +29,8 @@ namespace Tennis
                 for (var i = 1; i < 3; i++)
                 {
                     int tempScore;
-                    if (i == 1) tempScore = m_score1;
-                    else { score += "-"; tempScore = m_score2; }
+                    if (i == 1) tempScore = _player1Score;
+                    else { score += "-"; tempScore = _player2Score; }
                     switch (tempScore)
                     {
                         case 0:
@@ -53,7 +53,7 @@ namespace Tennis
 
         private string SetScoreForScoreMoreThan3()
         {
-            var minusResult = m_score1 - m_score2;
+            var minusResult = _player1Score - _player2Score;
             var score = minusResult switch
             {
                 1 => "Advantage player1",
@@ -66,7 +66,7 @@ namespace Tennis
 
         private string SetScoreWhenDraw()
         {
-            var score = m_score1 switch
+            var score = _player1Score switch
             {
                 0 => "Love-All",
                 1 => "Fifteen-All",
