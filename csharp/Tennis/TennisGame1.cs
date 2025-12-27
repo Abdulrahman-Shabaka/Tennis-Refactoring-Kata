@@ -20,22 +20,13 @@ namespace Tennis
             var score = "";
             if (m_score1 == m_score2)
             {
-                switch (m_score1)
+                score = m_score1 switch
                 {
-                    case 0:
-                        score = "Love-All";
-                        break;
-                    case 1:
-                        score = "Fifteen-All";
-                        break;
-                    case 2:
-                        score = "Thirty-All";
-                        break;
-                    default:
-                        score = "Deuce";
-                        break;
-
-                }
+                    0 => "Love-All",
+                    1 => "Fifteen-All",
+                    2 => "Thirty-All",
+                    _ => "Deuce"
+                };
             }
             else if (m_score1 >= 4 || m_score2 >= 4)
             {
