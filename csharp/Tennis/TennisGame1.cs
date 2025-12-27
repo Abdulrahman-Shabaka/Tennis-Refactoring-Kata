@@ -30,7 +30,7 @@ namespace Tennis
             {
                 for (var i = 1; i < 3; i++)
                 {
-                    var tempScore = 0;
+                    int tempScore;
                     if (i == 1) tempScore = m_score1;
                     else { score += "-"; tempScore = m_score2; }
                     switch (tempScore)
