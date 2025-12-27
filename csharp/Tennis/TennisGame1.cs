@@ -7,6 +7,11 @@ namespace Tennis
 
         public void WonPoint(string playerName)
         {
+            IncrementScore(playerName);
+        }
+
+        private void IncrementScore(string playerName)
+        {
             if (playerName == "player1")
                 _player1Score += 1;
             else
