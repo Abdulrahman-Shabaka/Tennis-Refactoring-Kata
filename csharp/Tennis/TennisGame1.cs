@@ -55,9 +55,8 @@ namespace Tennis
 
         private string SetScoreForScoreMoreThan3()
         {
-            string score;
             var minusResult = m_score1 - m_score2;
-            score = minusResult switch
+            var score = minusResult switch
             {
                 1 => "Advantage player1",
                 -1 => "Advantage player2",
@@ -69,8 +68,7 @@ namespace Tennis
 
         private string SetScoreWhenDraw()
         {
-            string score;
-            score = m_score1 switch
+            var score = m_score1 switch
             {
                 0 => "Love-All",
                 1 => "Fifteen-All",
