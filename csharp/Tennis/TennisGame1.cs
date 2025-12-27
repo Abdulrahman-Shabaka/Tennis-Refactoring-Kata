@@ -31,28 +31,35 @@ namespace Tennis
             }
             else
             {
-                for (var i = 1; i < 3; i++)
+                score = SesScoreForScoreEqual3OrLess(score);
+            }
+            return score;
+        }
+
+        private string SesScoreForScoreEqual3OrLess(string score)
+        {
+            for (var i = 1; i < 3; i++)
+            {
+                int tempScore;
+                if (i == 1) tempScore = _player1Score;
+                else { score += "-"; tempScore = _player2Score; }
+                switch (tempScore)
                 {
-                    int tempScore;
-                    if (i == 1) tempScore = _player1Score;
-                    else { score += "-"; tempScore = _player2Score; }
-                    switch (tempScore)
-                    {
-                        case 0:
-                            score += "Love";
-                            break;
-                        case 1:
-                            score += "Fifteen";
-                            break;
-                        case 2:
-                            score += "Thirty";
-                            break;
-                        case 3:
-                            score += "Forty";
-                            break;
-                    }
+                    case 0:
+                        score += "Love";
+                        break;
+                    case 1:
+                        score += "Fifteen";
+                        break;
+                    case 2:
+                        score += "Thirty";
+                        break;
+                    case 3:
+                        score += "Forty";
+                        break;
                 }
             }
+
             return score;
         }
 
