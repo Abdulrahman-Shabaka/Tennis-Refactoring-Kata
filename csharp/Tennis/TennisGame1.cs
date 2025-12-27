@@ -26,10 +26,10 @@ namespace Tennis
             if (_player1Score >= 4 || _player2Score >= 4)
                 return SetScoreForScoreMoreThan3();
           
-            return SesScoreForScoreEqual3OrLess();
+            return SetScoreForScoreEqual3OrLess();
         }
 
-        private string SesScoreForScoreEqual3OrLess()
+        private string SetScoreForScoreEqual3OrLess()
         {
             var score = "";
             for (var i = 1; i < 3; i++)
